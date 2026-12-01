@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { X, Loader2 } from "lucide-react";
-import { Proof } from "@/services/proofService";
+import { MAX_PROOF_CAPTION_LENGTH, Proof } from "@/services/proofService";
 import { useProofStore } from "@/store/useProofStore";
 import { toast } from "sonner";
 
@@ -84,13 +84,32 @@ export default function EditProofModal({
           </button>
         </div>
 
-        <textarea
-          rows={5}
-          value={caption}
-          onChange={(e) => setCaption(e.target.value)}
-          placeholder="Update your proof details..."
-          className="w-full p-3.5 rounded-2xl border border-[#E4E4EA] text-[13.5px] text-black placeholder:text-[#747682] outline-none focus:border-[#7E00EE] resize-none"
-        />
+        <div>
+          <textarea
+            rows={5}
+            maxLength={MAX_PROOF_CAPTION_LENGTH}
+            value={caption}
+            onChange={(e) =>
+              setCaption(e.target.value.slice(0, MAX_PROOF_CAPTION_LENGTH))
+            }
+            placeholder="Update your proof details..."
+            className="w-full p-3.5 rounded-2xl border border-[#E4E4EA] text-[13.5px] text-black placeholder:text-[#747682] outline-none focus:border-[#7E00EE] resize-none"
+          />
+          <div className="mt-1 flex justify-end">
+            <span
+              className={`text-[11.5px] tabular-nums ${
+                caption.length >= MAX_PROOF_CAPTION_LENGTH
+                  ? "text-red-600 font-medium"
+                  : caption.length >= MAX_PROOF_CAPTION_LENGTH - 200
+                    ? "text-amber-600"
+                    : "text-[#747682]"
+              }`}
+            >
+              {caption.length.toLocaleString()} /{" "}
+              {MAX_PROOF_CAPTION_LENGTH.toLocaleString()}
+            </span>
+          </div>
+        </div>
 
         <div className="flex items-center justify-end gap-2.5 pt-1">
           <button

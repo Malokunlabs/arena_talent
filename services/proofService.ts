@@ -2,6 +2,8 @@ import { apiClient } from "./apiClient";
 import { Gig } from "./gigService";
 import { ArenaLevelSummary } from "./levelService";
 
+export const MAX_PROOF_CAPTION_LENGTH = 2000;
+
 export interface ProofMediaItem {
   url: string;
   type: "image" | "video";

@@ -10,7 +10,10 @@ import {
   mediaService,
   validateMediaFileSize,
 } from "@/services/mediaService";
-import { ProofMediaItem } from "@/services/proofService";
+import {
+  MAX_PROOF_CAPTION_LENGTH,
+  ProofMediaItem,
+} from "@/services/proofService";
 import { Gig } from "@/services/gigService";
 import SelectGigModal from "@/components/modals/SelectGigModal";
 import { toast } from "sonner";
@@ -357,12 +360,29 @@ export default function InlineProofComposer({
         <div className="mt-4">
           <textarea
             rows={3}
+            maxLength={MAX_PROOF_CAPTION_LENGTH}
             value={caption}
-            onChange={(e) => setCaption(e.target.value)}
+            onChange={(e) =>
+              setCaption(e.target.value.slice(0, MAX_PROOF_CAPTION_LENGTH))
+            }
             disabled={isSubmitting}
             placeholder="Write here to talk about how this Gig went"
             className="w-full resize-none border-0 outline-none text-[14px] leading-relaxed text-black placeholder:text-[#747682] bg-transparent disabled:opacity-70"
           />
+          <div className="mt-1 flex justify-end">
+            <span
+              className={`text-[11.5px] tabular-nums ${
+                caption.length >= MAX_PROOF_CAPTION_LENGTH
+                  ? "text-red-600 font-medium"
+                  : caption.length >= MAX_PROOF_CAPTION_LENGTH - 200
+                    ? "text-amber-600"
+                    : "text-[#747682]"
+              }`}
+            >
+              {caption.length.toLocaleString()} /{" "}
+              {MAX_PROOF_CAPTION_LENGTH.toLocaleString()}
+            </span>
+          </div>
         </div>
 
         {uploadWarning && (
